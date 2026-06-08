@@ -143,7 +143,7 @@ http://127.0.0.1:8000/
 
   <tr>
     <td>
-      <img src="media/input/Kolam_test_image3.jpg" width="300"/><br>
+      <img src="media/input/Kolam_test_image3.png" width="300"/><br>
       Sample 2 Input
     </td>
     <td>
