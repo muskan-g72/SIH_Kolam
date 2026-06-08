@@ -1,0 +1,5 @@
+Django
+Pillow
+opencv-python
+numpy
+opencv-contrib-python

@@ -1,47 +1,179 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kolam Design and Recreation - README</title>
+#  Kolam Design and Recreation
 
-</head>
-<body>
-  <h1>Kolam Design and Recreation Project</h1>
-  <p><strong>Smart India Hackathon 2025</strong> project to identify design principles of traditional Kolam art and recreate them programmatically.</p>
+A Smart India Hackathon 2024 project that identifies design principles of traditional Kolam art and programmatically recreates them using Computer Vision and Django.
 
-  <h2>Tech Stack</h2>
-  <ul>
-    <li><strong>Backend:</strong> Python with Django</li>
-    <li><strong>Core Logic:</strong> Python with Pillow</li>
-    <li><strong>Analysis:</strong> OpenCV, NumPy, opencv-contrib-python</li>
-    <li><strong>Frontend:</strong> HTML with Tailwind CSS</li>
-  </ul>
+---
 
-  <h2>Project Phases</h2>
-  <ol>
-    <li><strong>Phase 1–3: Foundation & Interactivity</strong> – Core web app set up with simple, pre-defined Kolams. ✅</li>
-    <li><strong>Phase 4: Basic Analysis</strong> – Dot detection to estimate grid size from uploaded image. ✅</li>
-    <li><strong>Phase 5: Advanced Design Replication</strong> – Skeletonization, path tracing, and exact recreation. ✅</li>
-  </ol>
+##  Overview
 
-  <h2>How to Run</h2>
-  <ol>
-    <li>Set up and activate a virtual environment.</li>
-    <li>Install dependencies:
-      <pre><code>pip install Django Pillow opencv-python numpy opencv-contrib-python</code></pre>
-    </li>
-    <li>Navigate to the project root.</li>
-    <li>Run migrations:
-      <pre><code>python manage.py migrate</code></pre>
-    </li>
-    <li>Start the server:
-      <pre><code>python manage.py runserver</code></pre>
-    </li>
-    <li>Open in browser: <code>http://127.0.0.1:8000/</code></li>
-  </ol>
+Kolam is a traditional South Indian art form drawn using rice powder, chalk, or chalk powder. This project analyzes uploaded Kolam images to detect their underlying grid structure and mathematically recreate them — preserving the cultural essence through technology.
 
-  <h2>License</h2>
-  <p>This project is released under the MIT License.</p>
-</body>
-</html>
+---
+
+##  Problem Statement
+
+Traditional Kolam designs are passed down through generations by observation. There is no systematic way to digitally preserve, analyze, or recreate these patterns. This project bridges that gap using image processing and programmatic design generation.
+
+---
+
+##  Solution Approach
+
+The project uses Computer Vision techniques to analyze Kolam images and recreate their patterns:
+
+- **Dot Detection** — Estimates the grid size from an uploaded image
+- **Skeletonization** — Extracts the core line structure of the Kolam
+- **Path Tracing** — Traces and recreates the design path mathematically
+- **Web Interface** — A Django app to upload images and view recreated Kolams
+
+---
+##  Key Features
+
+- Upload a Kolam image for analysis
+- Automatic dot-grid estimation
+- Skeletonization-based path extraction
+- Mathematical recreation of Kolam patterns
+- Browser-based visualization using Django
+- Preservation of traditional Kolam design principles
+
+##  Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | Python, Django |
+| Image Processing | OpenCV, opencv-contrib-python |
+| Image Manipulation | Pillow |
+| Data Handling | NumPy |
+| Frontend | HTML, Tailwind CSS |
+
+---
+
+##  Project Structure
+```text
+SIH-Kolam-Project/
+│
+├── kolam_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── kolam_generator/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── index.html
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── kolam_logic.py
+│   └── kolam_analysis.py
+│
+├── media/
+│   ├── input/
+│   └── output/
+│
+├── manage.py
+├── db.sqlite3
+├── requirements.txt
+└── README.md
+```
+
+##  How to Run
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/SIH-Kolam-Project.git
+cd SIH-Kolam-Project
+```
+
+### 2. Set Up a Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate        # On Windows: venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Start the Server
+
+```bash
+python manage.py runserver
+```
+
+### 6. Open in Browser
+http://127.0.0.1:8000/
+
+---
+## 🖼️ Sample Outputs
+
+## 📸 Input → Output Comparison
+
+<table>
+  <tr>
+    <th>Input Image</th>
+    <th>Recreated Output</th>
+  </tr>
+
+  <tr>
+    <td>
+      <img src="media/input/kolam_test_image.jpg" width="300"/><br>
+      Sample 1 Input
+    </td>
+    <td>
+      <img src="media/output/test_output1.png" width="300"/><br>
+      Sample 1 Output
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <img src="media/input/Kolam_test_image3.jpg" width="300"/><br>
+      Sample 2 Input
+    </td>
+    <td>
+      <img src="media/output/test_output3.png" width="300"/><br>
+      Sample 2 Output
+    </td>
+  </tr>
+</table>
+
+---
+##  Project Phases
+
+- [x] **Phase 1–3:** Core web app with pre-defined Kolam patterns
+- [x] **Phase 4:** Dot detection to estimate grid size from uploaded images
+- [x] **Phase 5:** Skeletonization, path tracing, and exact recreation
+
+---
+
+##  Future Improvements
+
+- Support for complex multi-loop Kolam patterns
+- Colored and themed Kolam generation
+- SVG and PDF export functionality
+- Mobile-responsive user interface
+- Pattern editing and customization tools
+- Machine-learning-assisted Kolam reconstruction
+---
+
+## Author
+
+Muskan Gulia
+
+Developed as part of the Smart India Hackathon project exploring the intersection of traditional Indian art and modern computer vision techniques.

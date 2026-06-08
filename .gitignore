@@ -1,18 +1,17 @@
-Django-specific ignores
-*.log
-*.pot
+# Python
+__pycache__/
 *.pyc
-pycache/
-local_settings.py
-db.sqlite3
-media/
-static/
 
-Python virtual environment
+# Virtual Environment
 venv/
-env/
-.env
 
-OS-specific files
+# Django
+*.log
+
+# VS Code
+.vscode/
+
+# OS files
 .DS_Store
 Thumbs.db
+db.sqlite3
